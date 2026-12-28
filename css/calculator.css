@@ -1,0 +1,119 @@
+/* =========================================
+   Standard calculator & converter layouts
+   ========================================= */
+.calc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.calc-panel {
+  padding: 24px;
+}
+.calc-display-wrap {
+  padding: 18px 18px 14px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  margin-bottom: 18px;
+}
+.calc-expression {
+  min-height: 24px;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  text-align: right;
+  word-break: break-all;
+  margin-bottom: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.calc-display {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 2.4rem;
+  font-weight: 700;
+  text-align: right;
+  padding: 0;
+  outline: none;
+  line-height: 1.2;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.calc-display::placeholder { color: var(--text-dim); }
+
+.calc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.key {
+  min-height: 58px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--text);
+  font-size: 1.15rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+  user-select: none;
+}
+.key:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-light);
+  transform: translateY(-1px);
+}
+.key:active {
+  transform: translateY(0);
+}
+.key-func {
+  color: var(--primary-2);
+  background: #121d33;
+}
+html[data-theme="light"] .key-func {
+  background: #f0f4fb;
+}
+.key-op {
+  color: var(--accent);
+  background: #122033;
+  font-size: 1.3rem;
+}
+html[data-theme="light"] .key-op {
+  background: #eef6fb;
+}
+.key-equals {
+  background: var(--primary);
+  color: #fff;
+  border-color: transparent;
+  font-size: 1.4rem;
+  box-shadow: 0 6px 18px rgba(109, 140, 255, 0.28);
+}
+.key-equals:hover {
+  background: var(--primary-2);
+}
+
+.calc-toolbar {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.calc-side {
+  min-width: 0;
+}
+
+/* Converter layouts */
+.converter-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.converter-layout.single {
+  grid-template-columns: minmax(0, 860px);
+}

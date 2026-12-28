@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Universal Multi-Utility Calculator - standard calculator, currency, unit converters, and financial tools.">
+  <title>UniCalc — Universal Multi-Utility Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/calculator.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <i class="bi bi-calculator-fill"></i>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">UniCalc</span>
+          <span class="brand-tag">Multi-Utility</span>
+        </div>
+        <button class="icon-btn sidebar-close" id="sidebarClose" aria-label="Close menu">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <p class="nav-section-label">Main</p>
+        <button class="nav-item active" data-page="dashboard">
+          <i class="bi bi-grid-1x2-fill"></i><span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-page="standard">
+          <i class="bi bi-calculator"></i><span>Standard Calculator</span>
+        </button>
+
+        <p class="nav-section-label">Converters</p>
+        <button class="nav-item" data-page="currency">
+          <i class="bi bi-currency-exchange"></i><span>Currency Converter</span>
+        </button>
+        <button class="nav-item" data-page="height">
+          <i class="bi bi-arrows-vertical"></i><span>Height Converter</span>
+        </button>
+        <button class="nav-item" data-page="weight">
+          <i class="bi bi-box-seam"></i><span>Weight Converter</span>
+        </button>
+        <button class="nav-item" data-page="temperature">
+          <i class="bi bi-thermometer-half"></i><span>Temperature Converter</span>
+        </button>
+        <button class="nav-item" data-page="length">
+          <i class="bi bi-rulers"></i><span>Length Converter</span>
+        </button>
+
+        <p class="nav-section-label">More</p>
+        <button class="nav-item" data-page="additional">
+          <i class="bi bi-stars"></i><span>Additional Calculators</span>
+        </button>
+        <button class="nav-item" data-page="history">
+          <i class="bi bi-clock-history"></i><span>History</span>
+        </button>
+        <button class="nav-item" data-page="settings">
+          <i class="bi bi-gear"></i><span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-card">
+          <i class="bi bi-lightning-charge-fill"></i>
+          <div>
+            <p class="footer-title">Works offline</p>
+            <p class="footer-sub">Except live currency rates</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+    <!-- Main -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="menuToggle" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+            <i class="bi bi-list"></i>
+          </button>
+          <div class="page-heading">
+            <p class="page-eyebrow">Universal Multi-Utility Calculator</p>
+            <h2 class="page-title" id="pageTitle">Dashboard</h2>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="search-wrap">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <label for="globalSearch" class="sr-only">Search tools</label>
+            <input type="search" id="globalSearch" class="search-input" placeholder="Search tools..." autocomplete="off">
+            <div class="search-results" id="searchResults" role="listbox" aria-label="Search results"></div>
+          </div>
+          <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Switch to light mode" title="Toggle theme">
+            <i class="bi bi-sun-fill" id="themeIcon"></i>
+          </button>
+        </div>
+      </header>
+
+      <main class="content" id="mainContent">
+
+        <!-- DASHBOARD -->
+        <section class="page active" id="page-dashboard">
+          <div class="hero-banner">
+            <div class="hero-copy">
+              <p class="hero-eyebrow"><i class="bi bi-stars"></i> All-in-one calculator suite</p>
+              <h1 class="hero-title">Calculate anything, <span class="accent">instantly.</span></h1>
+              <p class="hero-sub">Math, currency, conversions, health and finance tools in one fast, offline-friendly workspace.</p>
+              <div class="hero-actions">
+                <button class="btn btn-primary" data-goto="standard"><i class="bi bi-calculator"></i> Open Calculator</button>
+                <button class="btn btn-ghost" data-goto="currency"><i class="bi bi-currency-exchange"></i> Convert Currency</button>
+              </div>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-pill">
+                <span class="stat-value">12+</span>
+                <span class="stat-label">Tools</span>
+              </div>
+              <div class="stat-pill">
+                <span class="stat-value">Live</span>
+                <span class="stat-label">FX rates</span>
+              </div>
+              <div class="stat-pill">
+                <span class="stat-value">100%</span>
+                <span class="stat-label">Local history</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-head">
+              <div>
+                <h3 class="section-title">Quick access</h3>
+                <p class="section-sub">Jump to the tool you need.</p>
+              </div>
+            </div>
+            <div class="tool-grid" id="toolGrid">
+              <button class="tool-card" data-goto="standard">
+                <div class="tool-icon"><i class="bi bi-calculator"></i></div>
+                <div class="tool-info"><h4>Standard</h4><p>Math &amp; expressions</p></div>
+                <i class="bi bi-arrow-right tool-arrow"></i>
+              </button>
+              <button class="tool-card" data-goto="currency">
+                <div class="tool-icon icon-emerald"><i class="bi bi-currency-exchange"></i></div>
+                <div class="tool-info"><h4>Currency</h4><p>Live exchange rates</p></div>
+                <i class="bi bi-arrow-right tool-arrow"></i>
+              </button>
+              <button class="tool-card" data-goto="height">
+                <div class="tool-icon icon-blue"><i class="bi bi-arrows-vertical"></i></div>
+                <div class="tool-info"><h4>Height</h4><p>cm, ft/in, meters</p></div>
+                <i class="bi bi-arrow-right tool-arrow"></i>
+              </button>
+              <button class="tool-card" data-goto="weight">
+                <div class="tool-icon icon-amber"><i class="bi bi-box-seam"></i></div>
+                <div class="tool-info"><h4>Weight</h4><p>kg, lb, oz, tons</p></div>
+                <i class="bi bi-arrow-right tool-arrow"></i>
+              </button>
+              <button class="tool-card" data-goto="temperature">
+                <div class="tool-icon icon-rose"><i class="bi bi-thermometer-half"></i></div>
+                <div class="tool-info"><h4>Temperature</h4><p>°C, °F, Kelvin</p></div>
+                <i class="bi bi-arrow-right tool-arrow"></i>
+              </button>
+              <button class="tool-card" data-goto="length">
+                <div class="tool-icon icon-cyan"><i class="bi bi-rulers"></i></div>
+                <div class="tool-info"><h4>Length</h4><p>Metric &amp; imperial</p></div>
+                <i class="bi bi-arrow-right tool-arrow"></i>
+              </button>
+              <button class="tool-card" data-goto="additional" data-tab="bmi">
+                <div class="tool-icon icon-violet"><i class="bi bi-heart-pulse"></i></div>
+                <div class="tool-info"><h4>BMI</h4><p>Body mass index</p></div>
+                <i class="bi bi-arrow-right tool-arrow"></i>
+              </button>
+              <button class="tool-card" data-goto="additional" data-tab="emi">
+                <div class="tool-icon icon-lime"><i class="bi bi-bank"></i></div>
+                <div class="tool-info"><h4>Loan / EMI</h4><p>Monthly payments</p></div>
+                <i class="bi bi-arrow-right tool-arrow"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="dashboard-columns">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3 class="panel-title">Recently used</h3>
+                  <p class="panel-sub">Your latest tools.</p>
+                </div>
+              </div>
+              <div class="recent-tools" id="recentTools">
+                <p class="empty-state">No tools used yet. Pick one above to get started.</p>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3 class="panel-title">Recent calculations</h3>
+                  <p class="panel-sub">Saved locally on this device.</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" data-goto="history">View all</button>
+              </div>
+              <div class="history-preview" id="dashboardHistory">
+                <p class="empty-state">No calculations yet.</p>
+              </div>
+            </div>
+          </div>
+        </section>        <!-- STANDARD CALCULATOR -->
+        <section class="page" id="page-standard">
+          <div class="page-header">
+            <div>
+              <p class="page-kicker">Math</p>
+              <h2 class="section-title">Standard Calculator</h2>
+              <p class="section-sub">Type or click. Supports parentheses, powers, roots and percentages.</p>
+            </div>
+          </div>
+          <div class="calc-layout">
+            <div class="panel calc-panel">
+              <div class="calc-display-wrap">
+                <div class="calc-expression" id="calcExpression" aria-live="polite"></div>
+                <label for="calcDisplay" class="sr-only">Calculator display</label>
+                <input id="calcDisplay" class="calc-display" type="text" inputmode="decimal" value="0" autocomplete="off" spellcheck="false">
+              </div>
+              <div class="calc-grid" id="calcGrid" aria-label="Calculator keys">
+                <button class="key key-func" data-calc="clear">AC</button>
+                <button class="key key-func" data-calc="delete">DEL</button>
+                <button class="key key-func" data-calc="backspace" aria-label="Backspace"><i class="bi bi-backspace"></i></button>
+                <button class="key key-op" data-calc="operator" data-value="/">÷</button>
+
+                <button class="key key-func" data-calc="operator" data-value="(">(</button>
+                <button class="key key-func" data-calc="operator" data-value=")">)</button>
+                <button class="key key-func" data-calc="percent">%</button>
+                <button class="key key-op" data-calc="operator" data-value="*">×</button>
+
+                <button class="key" data-calc="digit" data-value="7">7</button>
+                <button class="key" data-calc="digit" data-value="8">8</button>
+                <button class="key" data-calc="digit" data-value="9">9</button>
+                <button class="key key-op" data-calc="operator" data-value="-">−</button>
+
+                <button class="key" data-calc="digit" data-value="4">4</button>
+                <button class="key" data-calc="digit" data-value="5">5</button>
+                <button class="key" data-calc="digit" data-value="6">6</button>
+                <button class="key key-op" data-calc="operator" data-value="+">+</button>
+
+                <button class="key" data-calc="digit" data-value="1">1</button>
+                <button class="key" data-calc="digit" data-value="2">2</button>
+                <button class="key" data-calc="digit" data-value="3">3</button>
+                <button class="key key-op" data-calc="power">xʸ</button>
+
+                <button class="key" data-calc="digit" data-value="0">0</button>
+                <button class="key" data-calc="decimal">.</button>
+                <button class="key key-func" data-calc="sqrt">√</button>
+                <button class="key key-equals" data-calc="equals">=</button>
+              </div>
+              <div class="calc-toolbar">
+                <button class="btn btn-ghost btn-sm" id="calcCopy"><i class="bi bi-copy"></i> Copy result</button>
+                <span class="muted small">Keyboard supported</span>
+              </div>
+            </div>
+            <div class="panel calc-side">
+              <div class="panel-head">
+                <div>
+                  <h3 class="panel-title">Calculation history</h3>
+                  <p class="panel-sub">Recent standard calculations.</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" id="clearCalcHistory">Clear</button>
+              </div>
+              <div class="history-list" id="calcHistoryList">
+                <p class="empty-state">No calculations yet.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CURRENCY CONVERTER -->
+        <section class="page" id="page-currency">
+          <div class="page-header">
+            <div>
+              <p class="page-kicker">Live rates</p>
+              <h2 class="section-title">Currency Converter</h2>
+              <p class="section-sub">Convert between major currencies with live exchange rates.</p>
+            </div>
+            <div class="page-header-actions">
+              <span class="status-badge" id="currencyStatus"><span class="status-dot"></span><span class="status-text">Loading rates...</span></span>
+            </div>
+          </div>
+          <div class="converter-layout">
+            <div class="panel">
+              <div class="form-grid">
+                <div class="field">
+                  <label class="field-label" for="currencyAmount">Amount</label>
+                  <input type="number" id="currencyAmount" class="input" value="1" min="0" step="any" placeholder="Enter amount">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="currencyFrom">From</label>
+                  <select id="currencyFrom" class="input"></select>
+                </div>
+                <div class="swap-row">
+                  <button class="icon-btn swap-btn" id="currencySwap" aria-label="Swap currencies" title="Swap currencies">
+                    <i class="bi bi-arrow-left-right"></i>
+                  </button>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="currencyTo">To</label>
+                  <select id="currencyTo" class="input"></select>
+                </div>
+              </div>
+
+              <div class="result-card" id="currencyResultCard">
+                <p class="result-label">Converted amount</p>
+                <p class="result-value" id="currencyResult">—</p>
+                <p class="result-meta" id="currencyRate">Rate: —</p>
+                <p class="result-meta" id="currencyUpdated">Last updated: —</p>
+                <p class="result-note" id="currencyNote"></p>
+              </div>
+
+              <div class="btn-row">
+                <button class="btn btn-primary" id="currencyConvert"><i class="bi bi-arrow-repeat"></i> Convert</button>
+                <button class="btn btn-ghost" id="currencyCopy"><i class="bi bi-copy"></i> Copy result</button>
+                <button class="btn btn-ghost" id="currencyRefresh"><i class="bi bi-cloud-download"></i> Refresh rates</button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3 class="panel-title">Conversion history</h3>
+                  <p class="panel-sub">Recent currency conversions.</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" id="clearCurrencyHistory">Clear</button>
+              </div>
+              <div class="history-list" id="currencyHistoryList">
+                <p class="empty-state">No conversions yet.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- HEIGHT CONVERTER -->
+        <section class="page" id="page-height">
+          <div class="page-header">
+            <div>
+              <p class="page-kicker">Unit converter</p>
+              <h2 class="section-title">Height Converter</h2>
+              <p class="section-sub">Convert between centimeters, meters, feet/inches, and inches.</p>
+            </div>
+          </div>
+          <div class="converter-layout single">
+            <div class="panel">
+              <div class="form-grid two-col">
+                <div class="field">
+                  <label class="field-label" for="heightValue">Value</label>
+                  <input type="number" id="heightValue" class="input" value="170" step="any" placeholder="Enter value">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="heightMode">Conversion</label>
+                  <select id="heightMode" class="input">
+                    <option value="cm-to-m">Centimeters → Meters</option>
+                    <option value="cm-to-ftin">Centimeters → Feet &amp; Inches</option>
+                    <option value="ftin-to-cm">Feet &amp; Inches → Centimeters</option>
+                    <option value="in-to-cm">Inches → Centimeters</option>
+                    <option value="m-to-ft">Meters → Feet</option>
+                  </select>
+                </div>
+                <div class="field" id="heightFeetWrap" style="display:none;">
+                  <label class="field-label" for="heightFeet">Feet</label>
+                  <input type="number" id="heightFeet" class="input" value="5" step="any" min="0" placeholder="Feet">
+                </div>
+                <div class="field" id="heightInchesWrap" style="display:none;">
+                  <label class="field-label" for="heightInches">Inches</label>
+                  <input type="number" id="heightInches" class="input" value="7" step="any" min="0" placeholder="Inches">
+                </div>
+              </div>
+              <div class="result-card">
+                <p class="result-label">Result</p>
+                <p class="result-value" id="heightResult">—</p>
+                <p class="result-meta" id="heightMeta"></p>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-primary" id="heightConvert"><i class="bi bi-arrow-repeat"></i> Convert</button>
+                <button class="btn btn-ghost" id="heightCopy"><i class="bi bi-copy"></i> Copy</button>
+                <button class="btn btn-ghost" id="heightReset"><i class="bi bi-x-circle"></i> Reset</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- WEIGHT CONVERTER -->
+        <section class="page" id="page-weight">
+          <div class="page-header">
+            <div>
+              <p class="page-kicker">Unit converter</p>
+              <h2 class="section-title">Weight Converter</h2>
+              <p class="section-sub">Convert between metric and imperial weight units.</p>
+            </div>
+          </div>
+          <div class="converter-layout single">
+            <div class="panel">
+              <div class="form-grid two-col">
+                <div class="field">
+                  <label class="field-label" for="weightValue">Value</label>
+                  <input type="number" id="weightValue" class="input" value="1" step="any" placeholder="Enter value">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="weightMode">Conversion</label>
+                  <select id="weightMode" class="input">
+                    <option value="kg-lb">Kilograms → Pounds</option>
+                    <option value="lb-kg">Pounds → Kilograms</option>
+                    <option value="g-kg">Grams → Kilograms</option>
+                    <option value="kg-g">Kilograms → Grams</option>
+                    <option value="lb-oz">Pounds → Ounces</option>
+                    <option value="t-kg">Metric tons → Kilograms</option>
+                  </select>
+                </div>
+              </div>
+              <div class="result-card">
+                <p class="result-label">Result</p>
+                <p class="result-value" id="weightResult">—</p>
+                <p class="result-meta" id="weightMeta"></p>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-primary" id="weightConvert"><i class="bi bi-arrow-repeat"></i> Convert</button>
+                <button class="btn btn-ghost" id="weightCopy"><i class="bi bi-copy"></i> Copy</button>
+                <button class="btn btn-ghost" id="weightReset"><i class="bi bi-x-circle"></i> Reset</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TEMPERATURE CONVERTER -->
+        <section class="page" id="page-temperature">
+          <div class="page-header">
+            <div>
+              <p class="page-kicker">Unit converter</p>
+              <h2 class="section-title">Temperature Converter</h2>
+              <p class="section-sub">Convert between Celsius, Fahrenheit and Kelvin.</p>
+            </div>
+          </div>
+          <div class="converter-layout single">
+            <div class="panel">
+              <div class="form-grid temp-grid">
+                <div class="field">
+                  <label class="field-label" for="tempValue">Value</label>
+                  <input type="number" id="tempValue" class="input" value="0" step="any" placeholder="Enter temperature">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="tempFrom">From</label>
+                  <select id="tempFrom" class="input">
+                    <option value="C" selected>Celsius (°C)</option>
+                    <option value="F">Fahrenheit (°F)</option>
+                    <option value="K">Kelvin (K)</option>
+                  </select>
+                </div>
+                <div class="swap-row">
+                  <button class="icon-btn swap-btn" id="tempSwap" aria-label="Swap temperature units" title="Swap">
+                    <i class="bi bi-arrow-left-right"></i>
+                  </button>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="tempTo">To</label>
+                  <select id="tempTo" class="input">
+                    <option value="C">Celsius (°C)</option>
+                    <option value="F" selected>Fahrenheit (°F)</option>
+                    <option value="K">Kelvin (K)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="result-card">
+                <p class="result-label">Result</p>
+                <p class="result-value" id="tempResult">—</p>
+                <p class="result-meta" id="tempMeta"></p>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-primary" id="tempConvert"><i class="bi bi-arrow-repeat"></i> Convert</button>
+                <button class="btn btn-ghost" id="tempCopy"><i class="bi bi-copy"></i> Copy</button>
+                <button class="btn btn-ghost" id="tempReset"><i class="bi bi-x-circle"></i> Reset</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- LENGTH CONVERTER -->
+        <section class="page" id="page-length">
+          <div class="page-header">
+            <div>
+              <p class="page-kicker">Unit converter</p>
+              <h2 class="section-title">Length Converter</h2>
+              <p class="section-sub">Convert between metric and imperial length units.</p>
+            </div>
+          </div>
+          <div class="converter-layout single">
+            <div class="panel">
+              <div class="form-grid temp-grid">
+                <div class="field">
+                  <label class="field-label" for="lengthValue">Value</label>
+                  <input type="number" id="lengthValue" class="input" value="1" step="any" placeholder="Enter length">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="lengthFrom">From</label>
+                  <select id="lengthFrom" class="input">
+                    <option value="mm">Millimeters (mm)</option>
+                    <option value="cm">Centimeters (cm)</option>
+                    <option value="m" selected>Meters (m)</option>
+                    <option value="km">Kilometers (km)</option>
+                    <option value="in">Inches (in)</option>
+                    <option value="ft">Feet (ft)</option>
+                    <option value="yd">Yards (yd)</option>
+                    <option value="mi">Miles (mi)</option>
+                  </select>
+                </div>
+                <div class="swap-row">
+                  <button class="icon-btn swap-btn" id="lengthSwap" aria-label="Swap length units" title="Swap">
+                    <i class="bi bi-arrow-left-right"></i>
+                  </button>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="lengthTo">To</label>
+                  <select id="lengthTo" class="input">
+                    <option value="mm">Millimeters (mm)</option>
+                    <option value="cm">Centimeters (cm)</option>
+                    <option value="m">Meters (m)</option>
+                    <option value="km">Kilometers (km)</option>
+                    <option value="in">Inches (in)</option>
+                    <option value="ft" selected>Feet (ft)</option>
+                    <option value="yd">Yards (yd)</option>
+                    <option value="mi">Miles (mi)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="result-card">
+                <p class="result-label">Result</p>
+                <p class="result-value" id="lengthResult">—</p>
+                <p class="result-meta" id="lengthMeta"></p>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-primary" id="lengthConvert"><i class="bi bi-arrow-repeat"></i> Convert</button>
+                <button class="btn btn-ghost" id="lengthCopy"><i class="bi bi-copy"></i> Copy</button>
+                <button class="btn btn-ghost" id="lengthReset"><i class="bi bi-x-circle"></i> Reset</button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- ADDITIONAL CALCULATORS -->
+        <section class="page" id="page-additional">
+          <div class="page-header">
+            <div>
+              <p class="page-kicker">More tools</p>
+              <h2 class="section-title">Additional Calculators</h2>
+              <p class="section-sub">Health and finance utilities for everyday use.</p>
+            </div>
+          </div>
+
+          <div class="tab-bar" id="additionalTabs" role="tablist" aria-label="Additional calculators">
+            <button class="tab active" role="tab" aria-selected="true" data-tab="bmi"><i class="bi bi-heart-pulse"></i> BMI</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="age"><i class="bi bi-calendar-event"></i> Age</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="percentage"><i class="bi bi-percent"></i> Percentage</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="gst"><i class="bi bi-receipt"></i> GST</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="discount"><i class="bi bi-tag"></i> Discount</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="emi"><i class="bi bi-bank"></i> Loan / EMI</button>
+          </div>
+
+          <div class="tab-panels">
+            <!-- BMI -->
+            <div class="tab-panel active" id="tab-bmi" role="tabpanel">
+              <div class="panel">
+                <div class="form-grid two-col">
+                  <div class="field">
+                    <label class="field-label" for="bmiWeight">Weight (kg)</label>
+                    <input type="number" id="bmiWeight" class="input" value="70" min="0" step="any" placeholder="e.g. 70">
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="bmiHeight">Height (cm)</label>
+                    <input type="number" id="bmiHeight" class="input" value="170" min="0" step="any" placeholder="e.g. 170">
+                  </div>
+                </div>
+                <div class="result-card">
+                  <p class="result-label">Your BMI</p>
+                  <p class="result-value" id="bmiResult">—</p>
+                  <p class="result-meta" id="bmiCategory"></p>
+                </div>
+                <div class="btn-row">
+                  <button class="btn btn-primary" id="bmiCalc"><i class="bi bi-calculator"></i> Calculate BMI</button>
+                  <button class="btn btn-ghost" id="bmiCopy"><i class="bi bi-copy"></i> Copy</button>
+                  <button class="btn btn-ghost" id="bmiReset"><i class="bi bi-x-circle"></i> Reset</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- AGE -->
+            <div class="tab-panel" id="tab-age" role="tabpanel">
+              <div class="panel">
+                <div class="form-grid two-col">
+                  <div class="field">
+                    <label class="field-label" for="ageDob">Date of birth</label>
+                    <input type="date" id="ageDob" class="input">
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="ageAsOf">Calculate as of</label>
+                    <input type="date" id="ageAsOf" class="input">
+                  </div>
+                </div>
+                <div class="result-card">
+                  <p class="result-label">Age</p>
+                  <p class="result-value" id="ageResult">—</p>
+                  <p class="result-meta" id="ageMeta"></p>
+                </div>
+                <div class="btn-row">
+                  <button class="btn btn-primary" id="ageCalc"><i class="bi bi-calculator"></i> Calculate Age</button>
+                  <button class="btn btn-ghost" id="ageCopy"><i class="bi bi-copy"></i> Copy</button>
+                  <button class="btn btn-ghost" id="ageReset"><i class="bi bi-x-circle"></i> Reset</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- PERCENTAGE -->
+            <div class="tab-panel" id="tab-percentage" role="tabpanel">
+              <div class="panel">
+                <div class="form-grid two-col">
+                  <div class="field">
+                    <label class="field-label" for="pctMode">Calculation type</label>
+                    <select id="pctMode" class="input">
+                      <option value="what-is">What is X% of Y?</option>
+                      <option value="x-is-what">X is what % of Y?</option>
+                      <option value="change">Percentage increase/decrease</option>
+                    </select>
+                  </div>
+                  <div class="field"></div>
+                  <div class="field">
+                    <label class="field-label" for="pctA" id="pctALabel">Percentage (X)</label>
+                    <input type="number" id="pctA" class="input" value="10" step="any" placeholder="X">
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="pctB" id="pctBLabel">Value (Y)</label>
+                    <input type="number" id="pctB" class="input" value="200" step="any" placeholder="Y">
+                  </div>
+                </div>
+                <div class="result-card">
+                  <p class="result-label">Result</p>
+                  <p class="result-value" id="pctResult">—</p>
+                  <p class="result-meta" id="pctMeta"></p>
+                </div>
+                <div class="btn-row">
+                  <button class="btn btn-primary" id="pctCalc"><i class="bi bi-calculator"></i> Calculate</button>
+                  <button class="btn btn-ghost" id="pctCopy"><i class="bi bi-copy"></i> Copy</button>
+                  <button class="btn btn-ghost" id="pctReset"><i class="bi bi-x-circle"></i> Reset</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- GST -->
+            <div class="tab-panel" id="tab-gst" role="tabpanel">
+              <div class="panel">
+                <div class="form-grid two-col">
+                  <div class="field">
+                    <label class="field-label" for="gstAmount">Amount</label>
+                    <input type="number" id="gstAmount" class="input" value="1000" min="0" step="any" placeholder="Amount">
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="gstRate">GST rate (%)</label>
+                    <select id="gstRate" class="input">
+                      <option value="3">3%</option>
+                      <option value="5">5%</option>
+                      <option value="12">12%</option>
+                      <option value="18" selected>18%</option>
+                      <option value="28">28%</option>
+                      <option value="custom">Custom</option>
+                    </select>
+                  </div>
+                  <div class="field" id="gstCustomWrap" style="display:none;">
+                    <label class="field-label" for="gstCustom">Custom GST rate (%)</label>
+                    <input type="number" id="gstCustom" class="input" value="10" min="0" step="any" placeholder="Custom rate">
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="gstMode">Type</label>
+                    <select id="gstMode" class="input">
+                      <option value="exclusive" selected>Add GST (exclusive)</option>
+                      <option value="inclusive">Remove GST (inclusive)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="result-card">
+                  <p class="result-label">GST result</p>
+                  <p class="result-value" id="gstResult">—</p>
+                  <p class="result-meta" id="gstMeta"></p>
+                </div>
+                <div class="btn-row">
+                  <button class="btn btn-primary" id="gstCalc"><i class="bi bi-calculator"></i> Calculate GST</button>
+                  <button class="btn btn-ghost" id="gstCopy"><i class="bi bi-copy"></i> Copy</button>
+                  <button class="btn btn-ghost" id="gstReset"><i class="bi bi-x-circle"></i> Reset</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- DISCOUNT -->
+            <div class="tab-panel" id="tab-discount" role="tabpanel">
+              <div class="panel">
+                <div class="form-grid two-col">
+                  <div class="field">
+                    <label class="field-label" for="discPrice">Original price</label>
+                    <input type="number" id="discPrice" class="input" value="1000" min="0" step="any" placeholder="Original price">
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="discPercent">Discount (%)</label>
+                    <input type="number" id="discPercent" class="input" value="20" min="0" step="any" placeholder="Discount %">
+                  </div>
+                </div>
+                <div class="result-card">
+                  <p class="result-label">Final price</p>
+                  <p class="result-value" id="discResult">—</p>
+                  <p class="result-meta" id="discMeta"></p>
+                </div>
+                <div class="btn-row">
+                  <button class="btn btn-primary" id="discCalc"><i class="bi bi-calculator"></i> Calculate Discount</button>
+                  <button class="btn btn-ghost" id="discCopy"><i class="bi bi-copy"></i> Copy</button>
+                  <button class="btn btn-ghost" id="discReset"><i class="bi bi-x-circle"></i> Reset</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- EMI -->
+            <div class="tab-panel" id="tab-emi" role="tabpanel">
+              <div class="panel">
+                <div class="form-grid three-col">
+                  <div class="field">
+                    <label class="field-label" for="emiPrincipal">Loan amount</label>
+                    <input type="number" id="emiPrincipal" class="input" value="500000" min="0" step="any" placeholder="e.g. 500000">
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="emiRate">Annual interest rate (%)</label>
+                    <input type="number" id="emiRate" class="input" value="8.5" min="0" step="any" placeholder="e.g. 8.5">
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="emiTenure">Tenure</label>
+                    <div class="input-group">
+                      <input type="number" id="emiTenure" class="input" value="5" min="0" step="any" placeholder="Tenure">
+                      <select id="emiTenureType" class="input input-compact">
+                        <option value="years" selected>Years</option>
+                        <option value="months">Months</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+                <div class="result-card">
+                  <p class="result-label">Monthly EMI</p>
+                  <p class="result-value" id="emiResult">—</p>
+                  <p class="result-meta" id="emiMeta"></p>
+                </div>
+                <div class="btn-row">
+                  <button class="btn btn-primary" id="emiCalc"><i class="bi bi-calculator"></i> Calculate EMI</button>
+                  <button class="btn btn-ghost" id="emiCopy"><i class="bi bi-copy"></i> Copy</button>
+                  <button class="btn btn-ghost" id="emiReset"><i class="bi bi-x-circle"></i> Reset</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- HISTORY PAGE -->
+        <section class="page" id="page-history">
+          <div class="page-header">
+            <div>
+              <p class="page-kicker">Saved locally</p>
+              <h2 class="section-title">History</h2>
+              <p class="section-sub">Your recent calculations and conversions.</p>
+            </div>
+            <div class="page-header-actions">
+              <button class="btn btn-ghost" id="historyExportCopy"><i class="bi bi-copy"></i> Copy all</button>
+              <button class="btn btn-danger-ghost" id="historyClearAll"><i class="bi bi-trash3"></i> Clear history</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="history-filters" id="historyFilters">
+              <button class="filter-chip active" data-filter="all">All</button>
+              <button class="filter-chip" data-filter="standard">Standard</button>
+              <button class="filter-chip" data-filter="currency">Currency</button>
+              <button class="filter-chip" data-filter="converter">Converters</button>
+              <button class="filter-chip" data-filter="additional">Additional</button>
+            </div>
+            <div class="history-list history-list-full" id="historyPageList">
+              <p class="empty-state">No history yet.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SETTINGS PAGE -->
+        <section class="page" id="page-settings">
+          <div class="page-header">
+            <div>
+              <p class="page-kicker">Preferences</p>
+              <h2 class="section-title">Settings</h2>
+              <p class="section-sub">Customize your experience. Preferences are saved on this device.</p>
+            </div>
+          </div>
+          <div class="settings-grid">
+            <div class="panel">
+              <h3 class="panel-title">Appearance</h3>
+              <p class="panel-sub">Choose how UniCalc looks.</p>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <p class="setting-label">Theme</p>
+                  <p class="setting-desc">Switch between dark and light mode.</p>
+                </div>
+                <div class="setting-control">
+                  <button class="btn btn-ghost" id="settingsThemeToggle"><i class="bi bi-moon-stars"></i> <span id="settingsThemeLabel">Dark mode</span></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3 class="panel-title">Data</h3>
+              <p class="panel-sub">Manage saved history and cached rates.</p>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <p class="setting-label">Calculation history</p>
+                  <p class="setting-desc">Remove all saved calculations from this device.</p>
+                </div>
+                <div class="setting-control">
+                  <button class="btn btn-danger-ghost" id="settingsClearHistory"><i class="bi bi-trash3"></i> Clear history</button>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <p class="setting-label">Cached currency rates</p>
+                  <p class="setting-desc">Clear saved exchange rates (live rates will be fetched again).</p>
+                </div>
+                <div class="setting-control">
+                  <button class="btn btn-ghost" id="settingsClearCache"><i class="bi bi-cloud-slash"></i> Clear cache</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3 class="panel-title">About</h3>
+              <p class="panel-sub">Universal Multi-Utility Calculator</p>
+              <div class="about-list">
+                <div class="about-row"><span>Version</span><span class="muted">1.0.0</span></div>
+                <div class="about-row"><span>Tech</span><span class="muted">HTML5, CSS3, Vanilla JS</span></div>
+                <div class="about-row"><span>Currency API</span><span class="muted">Frankfurter (no key)</span></div>
+                <div class="about-row"><span>Storage</span><span class="muted">LocalStorage (this device)</span></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3 class="panel-title">Shortcuts</h3>
+              <p class="panel-sub">Keyboard shortcuts for the standard calculator.</p>
+              <div class="shortcuts-list">
+                <div class="shortcut-row"><span>Numbers / operators</span><kbd>0-9</kbd> <kbd>+ - * /</kbd></div>
+                <div class="shortcut-row"><span>Calculate</span><kbd>Enter</kbd> / <kbd>=</kbd></div>
+                <div class="shortcut-row"><span>Backspace</span><kbd>Backspace</kbd></div>
+                <div class="shortcut-row"><span>Clear</span><kbd>Esc</kbd></div>
+                <div class="shortcut-row"><span>Decimal / percent / power</span><kbd>.</kbd> <kbd>%</kbd> <kbd>^</kbd></div>
+                <div class="shortcut-row"><span>Parentheses</span><kbd>(</kbd> <kbd>)</kbd></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="footer">
+        <p>UniCalc &middot; Built with HTML, CSS &amp; Vanilla JavaScript</p>
+        <p class="muted">Currency rates by <a href="https://www.frankfurter.app/" target="_blank" rel="noopener noreferrer">Frankfurter</a></p>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/history.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/currency.js"></script>
+  <script src="js/converters.js"></script>
+  <script src="js/additional-calculators.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
